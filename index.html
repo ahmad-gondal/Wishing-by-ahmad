@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>✨ World Wish Center ✨</title>
-    <!-- Google Fonts for Modern Typography -->
+    <!-- Google Fonts -->
     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
     <!-- FontAwesome Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
@@ -43,13 +43,13 @@
             100% { transform: translate(30px, 40px) scale(1.2); }
         }
 
-        /* Glassmorphism Card Container */
+        /* Glassmorphic Container */
         .wish-app-container {
             position: relative;
             z-index: 10;
             max-width: 460px;
             width: 100%;
-            background: rgba(18, 24, 38, 0.75);
+            background: rgba(18, 24, 38, 0.85);
             backdrop-filter: blur(20px);
             -webkit-backdrop-filter: blur(20px);
             border-radius: 28px;
@@ -57,7 +57,7 @@
             text-align: center;
             box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6), 
                         inset 0 1px 1px rgba(255, 255, 255, 0.15);
-            border: 1px solid rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.1);
         }
 
         /* Music Controller Button */
@@ -68,8 +68,8 @@
             background: rgba(255, 255, 255, 0.1);
             border: 1px solid rgba(255, 255, 255, 0.2);
             color: #00f2fe;
-            width: 40px;
-            height: 40px;
+            width: 42px;
+            height: 42px;
             border-radius: 50%;
             display: flex;
             align-items: center;
@@ -77,6 +77,7 @@
             cursor: pointer;
             transition: all 0.3s ease;
             box-shadow: 0 0 15px rgba(0, 242, 254, 0.2);
+            z-index: 20;
         }
         .music-btn.playing {
             animation: pulseMusic 1.5s infinite;
@@ -89,7 +90,6 @@
             100% { transform: scale(1); }
         }
 
-        /* Header Title */
         .header-title {
             font-size: 26px;
             font-weight: 700;
@@ -100,13 +100,13 @@
             letter-spacing: 0.5px;
         }
 
-        /* Sender Highlight Box */
+        /* Received Banner Display */
         .sender-box {
-            background: rgba(255, 255, 255, 0.03);
+            background: rgba(255, 255, 255, 0.04);
             padding: 14px 18px;
             border-radius: 16px;
             margin: 15px 0 20px 0;
-            border: 1px solid rgba(0, 242, 254, 0.2);
+            border: 1px solid rgba(0, 242, 254, 0.25);
             box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
         }
         .sender-name {
@@ -122,7 +122,6 @@
             margin-top: 4px;
         }
 
-        /* Custom Upload Photo Display */
         .user-photo {
             max-width: 100%;
             max-height: 240px;
@@ -134,13 +133,12 @@
             box-shadow: 0 8px 25px rgba(255, 42, 95, 0.3);
         }
 
-        /* Wishing Card Display */
         .wish-card {
-            background: rgba(15, 23, 42, 0.6);
+            background: rgba(15, 23, 42, 0.7);
             padding: 22px 18px;
             border-radius: 18px;
             margin: 18px 0;
-            border: 1px solid rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.08);
             box-shadow: inset 0 2px 4px rgba(0,0,0,0.4);
         }
         .wish-text {
@@ -150,13 +148,12 @@
             font-weight: 300;
         }
 
-        /* Form Inputs Section */
         .input-form-section {
             text-align: left;
             margin-top: 25px;
         }
         .input-label {
-            font-size: 13px;
+            font-size: 12px;
             color: #00f2fe;
             font-weight: 600;
             display: block;
@@ -187,7 +184,6 @@
             background: rgba(10, 15, 26, 0.9);
         }
 
-        /* Custom File Upload Styling */
         .file-upload-btn {
             background: rgba(168, 85, 247, 0.1);
             border: 1px dashed rgba(168, 85, 247, 0.5);
@@ -202,12 +198,7 @@
             text-align: center;
             transition: all 0.3s ease;
         }
-        .file-upload-btn:hover {
-            background: rgba(168, 85, 247, 0.2);
-            border-color: #a855f7;
-        }
 
-        /* Premium Share Button */
         .share-btn {
             width: 100%;
             padding: 15px;
@@ -229,22 +220,30 @@
             transform: translateY(-2px);
             box-shadow: 0 12px 30px rgba(37, 211, 102, 0.5);
         }
+
+        .create-own-btn {
+            display: block;
+            margin-top: 15px;
+            background: rgba(255, 255, 255, 0.1);
+            color: #00f2fe;
+            text-decoration: none;
+            padding: 10px;
+            border-radius: 10px;
+            font-size: 13px;
+            border: 1px solid rgba(0, 242, 254, 0.3);
+        }
     </style>
 </head>
 <body>
 
-    <!-- Glow Backgrounds -->
     <div class="bg-glow-1"></div>
     <div class="bg-glow-2"></div>
 
-    <!-- Soft Ambient Background Music -->
-    <audio id="bgMusic" loop>
-        <source src="https://cdn.pixabay.com/download/audio/2022/05/27/audio_1808fbf07a.mp3?filename=lofi-study-112191.mp3" type="audio/mpeg">
-    </audio>
+    <!-- Event Music Element -->
+    <audio id="bgMusic" loop></audio>
 
     <div class="wish-app-container">
-        <!-- Music Toggle -->
-        <button class="music-btn" id="musicToggle" onclick="toggleAudio()" title="Toggle Music">
+        <button class="music-btn" id="musicToggle" onclick="toggleAudio()" title="Toggle Event Audio">
             <i class="fa-solid fa-music"></i>
         </button>
 
@@ -252,7 +251,7 @@
 
         <div class="sender-box">
             <span class="sender-name" id="displayName">Aapke Dost</span>
-            <div class="sender-sub">ne aapke liye yeh khas paigam bheja hai!</div>
+            <div class="sender-sub" id="senderSubText">ne aapke liye yeh khas paigam bheja hai!</div>
         </div>
 
         <img alt="Wish Photo" class="user-photo" id="displayImg" src="" />
@@ -261,7 +260,8 @@
             <p class="wish-text" id="wishMessage">Apna event chun kar dosto ko wishing message bhejein!</p>
         </div>
 
-        <div class="input-form-section">
+        <!-- Form Box for Sender -->
+        <div class="input-form-section" id="formSection">
             <label class="input-label">1. Event Select Karein:</label>
             <select id="eventSelect" onchange="onEventChange()"></select>
 
@@ -278,36 +278,103 @@
                 <i class="fa-brands fa-whatsapp" style="font-size: 20px;"></i> WhatsApp Par Share Karein
             </button>
         </div>
+
+        <!-- Button to allow recipient to create their own wish -->
+        <a href="#" id="createOwnBtn" class="create-own-btn" style="display:none;" onclick="resetToCreateMode()">
+            ✨ Aap bhi apna Wishing Message banayein
+        </a>
     </div>
 
 <script>
+    // Event Category Database with Dedicated Audio & Messages
     const worldEvents = [
-        { id: "birthday", name: "🎂 Happy Birthday", wish: "🎂 Aapko Saalgirah Boht Boht Mubarak Ho! Allah aapko lambi aur khush haal zindagi ata farmaye." },
-        { id: "eid", name: "🌙 Eid-ul-Fitr / Eid Mubarak", wish: "🌙 Aapko aur aapki family ko Eid Mubarak! Yeh din aapki zindagi mein beshumar khushiyan laye." },
-        { id: "eidadha", name: "🕌 Eid-ul-Adha Mubarak", wish: "🕌 Badi Eid Mubarak! Allah aapki qurbani aur duayein qabool farmaye." },
-        { id: "ramadan", name: "🌙 Ramadan Kareem", wish: "🌙 Ramadan Mubarak! Is ba-barkat mahine mein Allah aap par apni khas rahmatain nazil farmaye." },
-        { id: "fatherday", name: "❤️ Father's Day", wish: "❤️ Happy Father's Day! Aap duniya ke behtareen walid hain. Aapki qurbaniyon ka shukriya!" },
-        { id: "motherday", name: "💖 Mother's Day", wish: "💖 Happy Mother's Day! Pyari Ammi, aap ki duaon se meri duniya roshan hai." },
-        { id: "newyear", name: "🎆 Happy New Year", wish: "🎆 Naya Saal Mubarak! Yeh saal aapke liye naye mawaqe aur kamyabiyan lekar aaye." },
-        { id: "jumma", name: "🕌 Jumma Mubarak", wish: "🕌 Jumma Mubarak! Is mubarak din ki barakat se aapki tamam mushkilan aasan ho." },
-        { id: "friendship", name: "🤝 Friendship Day", wish: "🤝 Happy Friendship Day! Aap jaisa dost zindagi mein aik naimat ki tarah hai." },
-        { id: "valentine", name: "❤️ Valentine's Day", wish: "❤️ Happy Valentine's Day! Aap meri zindagi ka sab se khas hissa hain." },
-        { id: "independenceday", name: "🇵🇰 Independence Day (14 Aug)", wish: "🇵🇰 Jashn-e-Azadi Mubarak! Happy Independence Day to all." },
-        { id: "anniversary", name: "💍 Marriage Anniversary", wish: "💍 Happy Anniversary! Aap dono ki jodi ko hamesha khush aur salamat rakhe." }
+        { 
+            id: "jumma", 
+            name: "🕌 Jumma Mubarak", 
+            wish: "🕌 Jumma Mubarak! Is mubarak din ki barakat se Allah aapki tamam mushkilan aasan farmaye aur duayein qabool farmaye.",
+            music: "https://cdn.pixabay.com/download/audio/2022/10/14/audio_9932ad8022.mp3"
+        },
+        { 
+            id: "eid", 
+            name: "🌙 Eid-ul-Fitr / Eid Mubarak", 
+            wish: "🌙 Aapko aur aapki family ko Eid Mubarak! Yeh din aapki zindagi mein beshumar khushiyan aur raonqayein laye.",
+            music: "https://cdn.pixabay.com/download/audio/2022/03/15/audio_c8c8714041.mp3"
+        },
+        { 
+            id: "eidadha", 
+            name: "🕌 Eid-ul-Adha Mubarak", 
+            wish: "🕌 Badi Eid Mubarak! Allah aapki qurbani, ebadat aur tamam duaon ko apni bargah mein qabool farmaye.",
+            music: "https://cdn.pixabay.com/download/audio/2022/03/15/audio_c8c8714041.mp3"
+        },
+        { 
+            id: "ramadan", 
+            name: "🌙 Ramadan Kareem", 
+            wish: "🌙 Ramadan Mubarak! Is ba-barkat mahine mein Allah aap par aur aapke ghar walon par apni khas rahmatain nazil farmaye.",
+            music: "https://cdn.pixabay.com/download/audio/2022/10/14/audio_9932ad8022.mp3"
+        },
+        { 
+            id: "valentine", 
+            name: "❤️ Love & Romantic Wish", 
+            wish: "❤️ Happy Romantic Day! Aap meri zindagi ka sab se khas aur pyara hissa hain. Always stay happy!",
+            music: "https://cdn.pixabay.com/download/audio/2022/05/16/audio_db6591201e.mp3"
+        },
+        { 
+            id: "birthday", 
+            name: "🎂 Happy Birthday", 
+            wish: "🎂 Aapko Saalgirah Boht Boht Mubarak Ho! Allah aapko lambi, sehat-mand aur khush haal zindagi ata farmaye.",
+            music: "https://cdn.pixabay.com/download/audio/2023/04/18/audio_84a5a54dbf.mp3"
+        },
+        { 
+            id: "fatherday", 
+            name: "❤️ Father's Day", 
+            wish: "❤️ Happy Father's Day! Aap duniya ke behtareen walid hain. Aapki qurbaniyon ka boht shukriya!",
+            music: "https://cdn.pixabay.com/download/audio/2022/05/27/audio_1808fbf07a.mp3"
+        },
+        { 
+            id: "motherday", 
+            name: "💖 Mother's Day", 
+            wish: "💖 Happy Mother's Day! Pyari Ammi, aap ki duaon se meri duniya roshan hai.",
+            music: "https://cdn.pixabay.com/download/audio/2022/05/27/audio_1808fbf07a.mp3"
+        },
+        { 
+            id: "newyear", 
+            name: "🎆 Happy New Year", 
+            wish: "🎆 Naya Saal Mubarak! Yeh naya saal aapke liye naye mawaqe, kamyabi aur beshumar khushiyan lekar aaye.",
+            music: "https://cdn.pixabay.com/download/audio/2022/01/18/audio_d0a13f69d2.mp3"
+        },
+        { 
+            id: "friendship", 
+            name: "🤝 Friendship Day", 
+            wish: "🤝 Happy Friendship Day! Aap jaisa dost zindagi mein aik boht badi naimat ki tarah hai.",
+            music: "https://cdn.pixabay.com/download/audio/2022/05/27/audio_1808fbf07a.mp3"
+        },
+        { 
+            id: "anniversary", 
+            name: "💍 Marriage Anniversary", 
+            wish: "💍 Happy Anniversary! Allah aap dono ki jodi ko hamesha khush, salamat aur abad rakhe.",
+            music: "https://cdn.pixabay.com/download/audio/2022/05/16/audio_db6591201e.mp3"
+        }
     ];
 
     let uploadedImgBase64 = "";
     const audio = document.getElementById("bgMusic");
     const musicBtn = document.getElementById("musicToggle");
 
-    // Auto Music Play on First Interaction
-    function enableAutoMusic() {
+    function playEventAudio(audioUrl) {
+        if (!audioUrl) return;
+        audio.src = audioUrl;
+        audio.load();
         audio.play().then(() => {
             musicBtn.classList.add("playing");
-        }).catch(() => {});
-        document.removeEventListener('click', enableAutoMusic);
+        }).catch(() => {
+            // Autoplay policy fallback
+            document.addEventListener('click', function startOnTouch() {
+                audio.play();
+                musicBtn.classList.add("playing");
+                document.removeEventListener('click', startOnTouch);
+            });
+        });
     }
-    document.addEventListener('click', enableAutoMusic);
 
     function toggleAudio() {
         if (audio.paused) {
@@ -321,45 +388,52 @@
 
     window.addEventListener('load', function() {
         const selectBox = document.getElementById("eventSelect");
-        if (selectBox) {
-            selectBox.innerHTML = "";
-            worldEvents.forEach(ev => {
-                let option = document.createElement("option");
-                option.value = ev.id;
-                option.text = ev.name;
-                selectBox.appendChild(option);
-            });
-        }
+        selectBox.innerHTML = "";
+        worldEvents.forEach(ev => {
+            let option = document.createElement("option");
+            option.value = ev.id;
+            option.text = ev.name;
+            selectBox.appendChild(option);
+        });
 
+        // Parse Parameters from Shared WhatsApp Link
         const urlParams = new URLSearchParams(window.location.search);
         const nameFromUrl = urlParams.get('name');
         const eventFromUrl = urlParams.get('event');
         const msgFromUrl = urlParams.get('msg');
         const imgFromUrl = sessionStorage.getItem('shared_image');
 
-        if (nameFromUrl) {
-            document.getElementById('displayName').innerText = decodeURIComponent(nameFromUrl);
-        }
-
-        if (eventFromUrl) {
-            const selectedEv = worldEvents.find(e => e.id === eventFromUrl);
-            if (selectedEv) {
-                document.getElementById('eventSelect').value = eventFromUrl;
-                document.getElementById('mainHeading').innerText = selectedEv.name;
+        if (nameFromUrl || eventFromUrl) {
+            // Display Recipient View Mode
+            if (nameFromUrl) {
+                document.getElementById('displayName').innerText = decodeURIComponent(nameFromUrl);
+            }
+            
+            let selectedEv = worldEvents.find(e => e.id === eventFromUrl) || worldEvents[0];
+            document.getElementById('eventSelect').value = selectedEv.id;
+            document.getElementById('mainHeading').innerText = selectedEv.name;
+            
+            if (msgFromUrl) {
+                document.getElementById('wishMessage').innerText = decodeURIComponent(msgFromUrl);
+            } else {
                 document.getElementById('wishMessage').innerText = selectedEv.wish;
             }
+
+            if (imgFromUrl) {
+                const imgTag = document.getElementById('displayImg');
+                imgTag.src = imgFromUrl;
+                imgTag.style.display = 'block';
+            }
+
+            // Play Event Specific Music
+            playEventAudio(selectedEv.music);
+
+            // Hide form input section for recipient & show create button
+            document.getElementById('formSection').style.display = 'none';
+            document.getElementById('createOwnBtn').style.display = 'block';
         } else {
+            // Standard Create Wish Mode
             onEventChange();
-        }
-
-        if (msgFromUrl) {
-            document.getElementById('wishMessage').innerText = decodeURIComponent(msgFromUrl);
-        }
-
-        if (imgFromUrl) {
-            const imgTag = document.getElementById('displayImg');
-            imgTag.src = imgFromUrl;
-            imgTag.style.display = 'block';
         }
     });
 
@@ -369,6 +443,7 @@
         if (ev) {
             document.getElementById('mainHeading').innerText = ev.name;
             document.getElementById('wishMessage').innerText = ev.wish;
+            playEventAudio(ev.music);
         }
     }
 
@@ -383,6 +458,10 @@
             };
             reader.readAsDataURL(input.files[0]);
         }
+    }
+
+    function resetToCreateMode() {
+        window.location.href = window.location.origin + window.location.pathname;
     }
 
     function shareOnWhatsApp() {
@@ -401,18 +480,19 @@
             } catch (e) {}
         }
 
-        const currentUrl = window.location.origin + window.location.pathname;
-        let shareUrl = `${currentUrl}?name=${encodeURIComponent(nameInput)}&event=${selectedEvent}`;
+        // Exact GitHub Pages URL Resolution
+        const baseUrl = window.location.origin + window.location.pathname;
+        let shareUrl = `${baseUrl}?name=${encodeURIComponent(nameInput)}&event=${selectedEvent}`;
         
         if (customMsgInput) {
             shareUrl += `&msg=${encodeURIComponent(customMsgInput)}`;
         }
         
-        let message = `🎉 *${nameInput}* ne aapke liye aik khas paigam bheja hai! ✨\n\nNiche link par click karke dekhein: 👇\n${shareUrl}`;
+        const selectedEvObj = worldEvents.find(e => e.id === selectedEvent);
+        let message = `🎉 *${nameInput}* ne aapke liye *${selectedEvObj ? selectedEvObj.name : 'Wishing Card'}* bheja hai! ✨\n\nIs link par click karke dekhein aur music sunein: 👇\n${shareUrl}`;
         
         window.open(`https://api.whatsapp.com/send?text=${encodeURIComponent(message)}`, '_blank');
     }
 </script>
 </body>
-                                                                            </html>
-                                                                            
+</html>
